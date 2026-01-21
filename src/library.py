@@ -27,3 +27,14 @@ class Library:
             raise ValueError("Book not found")
 
         self.books[book_id]["status"] = "Available"
+    def generate_report(self):
+        lines = []
+        header = "Book ID | Title | Author | Status"
+        lines.append(header)
+        lines.append("-" * len(header))
+
+        for book_id, data in self.books.items():
+            line = f"{book_id} | {data['title']} | {data['author']} | {data['status']}"
+            lines.append(line)
+
+        return "\n".join(lines)
